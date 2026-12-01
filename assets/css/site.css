@@ -404,6 +404,24 @@ p { margin: 0; }
 .footer a { color: var(--ink-2); padding: 10px 0; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 20px; }
 
+/* ───────────── Plate review demo ───────────── */
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink-2); font: 500 13px var(--sans); cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+.check::before { content: ""; flex: none; width: 16px; height: 16px; border: 2px solid var(--line-2); border-radius: 4px; display: grid; place-items: center; font-size: 11px; font-weight: 800; transition: inherit; }
+.check:hover:not([disabled]) { border-color: rgba(253, 47, 105, 0.6); }
+.check[aria-pressed="true"] { color: var(--ink); border-color: rgba(79, 209, 139, 0.4); }
+.check[aria-pressed="true"]::before { content: "✓"; color: var(--bg); background: var(--ok); border-color: var(--ok); }
+.check[disabled] { cursor: default; }
+.rv-issue { margin-bottom: 8px; }
+.round__field input[disabled] { color: var(--muted); }
+.signs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sign { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px; display: grid; gap: 10px; align-content: start; transition: border-color 0.25s; }
+.sign.is-done { border-color: rgba(79, 209, 139, 0.4); }
+.sign__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; }
+.sign__btns { display: grid; gap: 8px; }
+.sign .btn { width: 100%; }
+.rv-msg { padding: 0 8px; }
+
 /* ───────────── Reveal on scroll ───────────── */
 .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s cubic-bezier(.2, .8, .2, 1), transform 0.8s cubic-bezier(.2, .8, .2, 1); }
 .js .reveal.is-in { opacity: 1; transform: none; }
@@ -443,6 +461,8 @@ p { margin: 0; }
   .parts .bar { grid-column: 1 / -1; grid-row: 2; }
   .trace__graph { padding: 14px 8px; min-height: 0; }
   .footer__inner { flex-direction: column; align-items: flex-start; }
+  .signs { grid-template-columns: 1fr; }
+  .check { font-size: 12.5px; padding: 8px 10px; gap: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

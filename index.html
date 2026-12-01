@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>IONLOGS · The operations log for labs</title>
-  <meta name="description" content="IONLOGS is the operations log for clinical, testing and research labs: fast bench rounds, independently auditable tasks, reagent traceability, instrument and part wear tracking, and reports where every count opens its evidence." />
+  <meta name="description" content="IONLOGS is the operations log for clinical, testing and research labs: fast bench rounds, independently auditable tasks, reagent traceability from recipe to plate, instrument and part wear tracking, two-person plate review, and reports where every count opens its evidence." />
   <meta name="theme-color" content="#08070c" />
   <link rel="canonical" href="https://www.ionlogs.com/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=3" />
-  <script src="/assets/js/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=4" />
+  <script src="/assets/js/site.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,6 +46,7 @@
         <a href="#trace">Traceability</a>
         <a href="#wear">Columns</a>
         <a href="#reports">Reports</a>
+        <a href="#review">Plate review</a>
         <a href="#roles">Roles</a>
       </nav>
       <a class="btn btn--primary btn--sm" href="https://app.ionlogs.com/login">Log in <span aria-hidden="true">→</span></a>
@@ -75,7 +76,7 @@
         </h1>
         <p class="hero__lede">
           IONLOGS is the operations log for clinical, testing and research labs: fast rounds at the bench, tasks that each keep their own audit trail,
-          reagent lots traced to every run, and reports where every number opens its evidence.
+          reagent lots and preparations traced to every run, two-person plate review, and reports where every number opens its evidence.
         </p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="https://app.ionlogs.com/login">Log in to IONLOGS <span aria-hidden="true">→</span></a>
@@ -109,7 +110,7 @@
       <article class="principle reveal">
         <span class="principle__n mono">02</span>
         <h2>Nothing is overwritten</h2>
-        <p>A correction is a new revision with a reason. The original value, who changed it and when all stay visible.</p>
+        <p>A correction is a new revision with a reason. The original value, who changed it and when all stay visible, and every history entry is sealed so a change made behind the app’s back shows.</p>
       </article>
       <article class="principle reveal">
         <span class="principle__n mono">03</span>
@@ -182,7 +183,7 @@
           <p class="section-tag mono">§ 02 — Reagent traceability &amp; recalls</p>
           <h2 class="section-title" id="trace-title">Recall a lot. See everything it touched.</h2>
           <p>
-            Every preparation records the lots it was made from, and every plate records what it ran with. Recall a bottle of methanol and
+            Preparations start from your approved recipe and record the bottles used, who prepared and who observed, then print as a prep sheet. Every plate records what it ran with. Recall a bottle of methanol and
             IONLOGS follows it through calibrators and mobile phases — even two steps away — to every plate, instrument and result ID.
             New use is blocked; a supervisor override is audited.
           </p>
@@ -268,7 +269,7 @@
           <h2 class="section-title" id="reports-title">Every number opens its evidence.</h2>
           <p>
             Pick a period and an instrument. Each count is a link to exactly those rows — what it refers to, who, observed versus entered time —
-            and a line underneath tells you whether all counts reconcile. Export what you see, or generate a complete inspection package.
+            and a line underneath tells you whether all counts reconcile. Export what you see, or generate a complete inspection package. Moving from paper or another system? Your old records are kept too, filed by instrument and period.
           </p>
         </div>
 
@@ -303,10 +304,60 @@
       </div>
     </section>
 
+    <!-- ───────────── Plate review (interactive) ───────────── -->
+    <section class="feature" id="review" aria-labelledby="review-title">
+      <div class="wrap feature__grid">
+        <div class="feature__copy reveal">
+          <p class="section-tag mono">§ 05 — Plate review &amp; batch sheets</p>
+          <h2 class="section-title" id="review-title">Two reviewers. One locked record.</h2>
+          <p>
+            When a plate has run, review it in IONLOGS on a page laid out like the screening and confirmation sheets labs already use.
+            Tick the checklist, add a row for any analyte with a problem using your issue and follow-up codes, then a first and a second
+            reviewer sign. They must be different people, and after the second signature the review is locked.
+          </p>
+          <ul class="ticks">
+            <li>Re-extracts list accession numbers only. Anything that looks like a patient name is refused.</li>
+            <li>The daily batch sheet fills itself in: equipment with calibration dates, every lot with its expiry, and the mobile phases on each plate.</li>
+            <li>Each review goes into the full evidence archive with both signatures and their times.</li>
+          </ul>
+          <p class="hint mono">Try it → check every item, sign as Jordan, then try signing second as Jordan too. Type a name in the accessions box.</p>
+        </div>
+
+        <div class="device reveal" aria-label="Interactive demo of a two-person plate review">
+          <div class="device__bar">
+            <span class="mono">Plate P-91 · Confirmation review</span>
+            <span class="pill mono" id="rv-progress">0 of 10 checked</span>
+          </div>
+          <div class="checks" id="rv-checks" role="group" aria-label="Review checklist"></div>
+          <div class="round__row rv-issue">
+            <div class="round__head"><b>Fentanyl</b> QCL · 11 QCL failure <span class="status status--warn">RXT</span></div>
+            <div class="round__sub">Follow-up: re-extract the listed accessions</div>
+            <label class="round__field"><span class="sr">Accession numbers to re-extract</span><input id="rv-acc" autocomplete="off" value="ACC-1042, ACC-1043" /></label>
+            <p class="round__msg" id="rv-acc-msg" aria-live="polite">2 accession numbers</p>
+          </div>
+          <div class="signs">
+            <div class="sign" id="rv-first">
+              <div class="sign__head"><span class="mono muted">FIRST REVIEWER</span><span class="status status--due" id="rv-first-status">Not signed</span></div>
+              <button type="button" class="btn btn--ghost btn--sm" data-sign="first" data-who="Jordan Lee">Sign as Jordan Lee</button>
+            </div>
+            <div class="sign" id="rv-second">
+              <div class="sign__head"><span class="mono muted">SECOND REVIEWER</span><span class="status status--due" id="rv-second-status">Not signed</span></div>
+              <div class="sign__btns">
+                <button type="button" class="btn btn--ghost btn--sm" data-sign="second" data-who="Jordan Lee">Sign as Jordan Lee</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-sign="second" data-who="Morgan Reyes">Sign as Morgan Reyes</button>
+              </div>
+            </div>
+          </div>
+          <p class="round__msg rv-msg" id="rv-msg" aria-live="polite"></p>
+          <div class="device__foot mono"><span>Synthetic demo data</span><button type="button" class="link" id="rv-reset">Reset</button></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ───────────── Roles ───────────── -->
     <section class="roles wrap" id="roles" aria-labelledby="roles-title">
       <div class="feature__head reveal">
-        <p class="section-tag mono">§ 05 — Roles</p>
+        <p class="section-tag mono">§ 06 — Roles</p>
         <h2 class="section-title" id="roles-title">One lab. Four ways in.</h2>
         <p>Everyone sees the same records through the lens of their job — and each lab sees only its own.</p>
       </div>
@@ -314,22 +365,22 @@
         <article class="role reveal">
           <span class="role__sym mono">Te</span>
           <h3>Technician</h3>
-          <p>Rounds, My Work, receiving lots, preparations and plates. Walk mode for a full-screen keypad on the move.</p>
+          <p>Rounds, My Work, receiving lots, preparations from recipes, plates and plate reviews. Walk mode for a full-screen keypad on the move.</p>
         </article>
         <article class="role reveal">
           <span class="role__sym mono">Su</span>
           <h3>Supervisor</h3>
-          <p>Exceptions to acknowledge or close with a note, a keyboard review queue, recalls and overrides.</p>
+          <p>Exceptions to acknowledge or close with a note, a keyboard review queue, nonconformances, recalls and overrides.</p>
         </article>
         <article class="role reveal">
           <span class="role__sym mono">Ad</span>
           <h3>Admin</h3>
-          <p>Lab settings, closures, versioned task definitions with a reason for every change, users and equipment.</p>
+          <p>Lab settings, sites and departments, closures, versioned task definitions with a reason for every change, users and equipment.</p>
         </article>
         <article class="role reveal">
           <span class="role__sym mono">Au</span>
           <h3>Auditor</h3>
-          <p>Everything visible, nothing editable. Full evidence archive with the audit log and a reconciled manifest.</p>
+          <p>Everything visible, nothing editable. Full evidence archive with every record, the audit log and a reconciled manifest.</p>
         </article>
       </div>
     </section>
@@ -340,6 +391,10 @@
       <div class="kit__item reveal"><span class="kit__k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.3-1.6"/><path d="M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 11 5"/><path d="M12 20h.01"/></svg></span><div><b>Works without signal</b><p>Readings taken in a cold room queue on the device and sync on reconnect.</p></div></div>
       <div class="kit__item reveal"><span class="kit__k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>Installs like an app</b><p>Add it to the home screen on phones, tablets and bench computers.</p></div></div>
       <div class="kit__item reveal"><span class="kit__k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><div><b>Night-shift ready</b><p>A dark theme that keeps contrast high when the lab lights are low.</p></div></div>
+      <div class="kit__item reveal"><span class="kit__k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/></svg></span><div><b>Shared bench devices</b><p>“Who’s recording?” lets the next person pick their name and unlock with their PIN.</p></div></div>
+      <div class="kit__item reveal"><span class="kit__k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><b>Phone alerts</b><p>Opt-in notifications when checks are due or overdue, with quiet hours.</p></div></div>
+      <div class="kit__item reveal"><span class="kit__k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v8H6z"/></svg></span><div><b>Prints like your forms</b><p>Prep sheets, the daily batch sheet and QR labels, ready for the binder.</p></div></div>
+      <div class="kit__item reveal"><span class="kit__k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Locks when idle</b><p>A device left unused locks itself, so no one records under your name.</p></div></div>
     </section>
 
     <!-- ───────────── Final CTA + demo request ───────────── -->
@@ -347,7 +402,7 @@
       <div class="final__glow" aria-hidden="true"></div>
       <div class="wrap final__grid">
         <div class="final__inner reveal">
-          <p class="section-tag mono">§ 06 — Start</p>
+          <p class="section-tag mono">§ 07 — Start</p>
           <h2 class="final__title" id="final-title">Your next round<br /><span class="accent">starts here.</span></h2>
           <p class="final__lede">Already using IONLOGS? Log in. New to it? Tell us about your lab and we’ll walk you through it with your own instruments and rounds.</p>
           <a class="btn btn--primary btn--lg" href="https://app.ionlogs.com/login">Log in to IONLOGS <span aria-hidden="true">→</span></a>
