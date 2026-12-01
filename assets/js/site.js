@@ -512,4 +512,96 @@
       }
     });
   })();
+
+  /* ───────────── Plate review demo ───────────── */
+  // The same rules as the app (ADR-166): every item checked, accession numbers only, two different signers, then locked.
+  (function review() {
+    const box = $("#rv-checks");
+    if (!box) return;
+    const CHECKS = ["Misinjections", "IS checked", "DB/L0 checked", "Calibrators checked", "QCs checked", "Patients checked",
+      "S/N checked", "RRT checked", "IR checked", "SS/Intensity L2 reviewed"];
+    const progress = $("#rv-progress");
+    const acc = $("#rv-acc");
+    const accMsg = $("#rv-acc-msg");
+    const msg = $("#rv-msg");
+    const buttons = $$("[data-sign]");
+    let first = null, locked = false;
+
+    const say = (cls, text) => { msg.className = `round__msg rv-msg ${cls}`; msg.textContent = text; };
+    const checks = CHECKS.map((label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "check";
+      b.setAttribute("aria-pressed", "false");
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        if (first) return say("is-bad", "The first reviewer has signed; the checklist can’t change now.");
+        b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+        count();
+      });
+      box.appendChild(b);
+      return b;
+    });
+    const done = () => checks.filter((b) => b.getAttribute("aria-pressed") === "true").length;
+    const count = () => { progress.textContent = locked ? "Locked" : `${done()} of ${CHECKS.length} checked`; };
+
+    // Accession numbers as the lab writes them; anything that looks like a name is refused.
+    const parse = (text) => {
+      const ok = [], bad = [];
+      text.split(/[\s,;]+/).filter(Boolean).forEach((p) => (/^(?=.*\d)[A-Za-z0-9][A-Za-z0-9./-]{0,39}$/.test(p) ? ok : bad).push(p));
+      return { ok, bad };
+    };
+    const checkAcc = () => {
+      const { ok, bad } = parse(acc.value);
+      if (bad.length) { accMsg.className = "round__msg is-bad"; accMsg.textContent = `✕ Accession numbers only, never names (check: ${bad.slice(0, 3).join(", ")}).`; return false; }
+      if (!ok.length) { accMsg.className = "round__msg is-bad"; accMsg.textContent = "List the accession numbers to re-extract."; return false; }
+      accMsg.className = "round__msg"; accMsg.textContent = `${ok.length} accession number${ok.length === 1 ? "" : "s"}`;
+      return true;
+    };
+    acc.addEventListener("input", checkAcc);
+
+    const setSign = (which, cls, text) => {
+      const s = $(`#rv-${which}-status`);
+      s.className = `status ${cls}`;
+      s.textContent = text;
+      $(`#rv-${which}`).classList.toggle("is-done", cls === "status--ok");
+    };
+
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      if (locked) return;
+      const who = b.dataset.who;
+      if (b.dataset.sign === "first") {
+        if (first) return say("is-bad", "The first reviewer has already signed.");
+        const left = CHECKS.length - done();
+        if (left) return say("is-bad", `Check every item first (${left} left).`);
+        if (!checkAcc()) return say("is-bad", "Fix the accession numbers first.");
+        first = who;
+        acc.disabled = true;
+        setSign("first", "status--ok", `${who} · ${clock()}`);
+        setSign("second", "status--warn", "Waiting");
+        b.disabled = true;
+        return say("is-ok", `✓ Signed by ${who}. Now a second person signs.`);
+      }
+      if (!first) return say("is-bad", "The first reviewer signs first.");
+      if (who === first) return say("is-bad", "✕ The second review must be done by someone else.");
+      locked = true;
+      setSign("second", "status--ok", `${who} · ${clock()}`);
+      [...buttons, ...checks].forEach((x) => (x.disabled = true));
+      count();
+      say("is-ok", "✓ Reviewed and locked. Kept in the evidence archive with both signatures.");
+    }));
+
+    $("#rv-reset").addEventListener("click", () => {
+      first = null; locked = false;
+      checks.forEach((b) => { b.disabled = false; b.setAttribute("aria-pressed", "false"); });
+      buttons.forEach((b) => (b.disabled = false));
+      acc.disabled = false;
+      acc.value = "ACC-1042, ACC-1043";
+      checkAcc();
+      setSign("first", "status--due", "Not signed");
+      setSign("second", "status--due", "Not signed");
+      say("", "");
+      count();
+    });
+  })();
 })();
